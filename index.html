@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXT MAG | Свежий Выпуск</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff0055; /* Hot Pink */
+            --secondary: #00d4ff; /* Cyan */
+            --bg: #f4f4f4;
+            --text: #222;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* COVER PAGE */
+        .cover {
+            height: 100vh;
+            background: url('https://i.imgur.com/BDX3NMG.jpeg') no-repeat center center/cover;
+            position: relative;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            border: 10px solid white;
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .mag-title {
+            font-size: 15vw;
+            line-height: 0.8;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            text-shadow: 5px 5px 0px var(--primary);
+            margin-top: 20px;
+        }
+
+        .headlines {
+            margin-bottom: 50px;
+        }
+
+        .headline-item {
+            background: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            transform: skew(-10deg);
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.5);
+        }
+        
+        .headline-item:nth-child(even) {
+            background: var(--secondary);
+            color: #000;
+        }
+
+        .headline-item span {
+            display: block;
+            transform: skew(10deg);
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* TOP 10 GRID */
+        .section-header {
+            text-align: center;
+            font-size: 3rem;
+            margin: 60px 0 40px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            margin-top: 10px;
+        }
+
+        .top-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .user-card {
+            background: var(--card-bg);
+            border-radius: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            z-index: 10;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .user-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .user-details {
+            padding: 15px;
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .user-nick {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        /* NEWS FEED STYLE */
+        .news-feed {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .news-item {
+            background: white;
+            padding: 30px;
+            border-left: 10px solid var(--primary);
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .news-date {
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .news-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        /* HOROSCOPE */
+        .astro-box {
+            background: #111;
+            color: white;
+            padding: 40px;
+            margin-top: 60px;
+            text-align: center;
+            background-image: radial-gradient(circle, #333 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .astro-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .astro-sign {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            width: 200px;
+            border: 1px solid #444;
+            transition: 0.3s;
+        }
+        .astro-sign:hover {
+            border-color: var(--secondary);
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* INTERACTIVE GAME */
+        .game-zone {
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .game-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Oswald', sans-serif;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            transform: rotate(-2deg);
+        }
+
+        .game-btn:active {
+            transform: rotate(0deg) scale(0.95);
+        }
+
+        .result-box {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 30px;
+            min-height: 60px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .news-feed { grid-template-columns: 1fr; }
+            .mag-title { font-size: 20vw; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- COVER -->
+    <div class="cover">
+        <div class="cover-content">
+            <div class="mag-title">NEXT</div>
+            <div style="text-align: center; font-family: 'Oswald'; letter-spacing: 5px;">ВЫПУСК #2 • НЕКСТ В ОГНЕ</div>
+        </div>
+        <div class="cover-content headlines">
+            <div class="headline-item"><span>ЭКСКЛЮЗИВ: ГДЕ СПРЯТАНЫ БКОИНЫ?</span></div><br>
+            <div class="headline-item"><span>ПОЧЕМУ SOVA НЕ СПИТ?</span></div><br>
+            <div class="headline-item"><span>АНТИБИОТИКИ И ЛЮБОВЬ: ИСТОРИЯ МАСТЕРА</span></div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- TOP 10 -->
+        <h2 class="section-header">ТОП АКТИВНЫХ ЗА СЕГОДНЯ</h2>
+        <div class="top-grid">
+            <!-- 1 -->
+            <div class="user-card">
+                <div class="rank-badge">#1</div>
+                <img src="https://i.imgur.com/BDX3NMG.jpeg" class="user-img" alt="Sova">
+                <div class="user-details">
+                    <div class="user-nick">Sova</div>
+                    <small>Генератор актива. Знает все секреты.</small>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="user-card">
+                <div class="rank-badge">#2</div>
+                <img src="https://i.imgur.com/NS9NTC4.jpeg" class="user-img" alt="Your Master">
+                <div class="user-details">
+                    <div class="user-nick">Your Master</div>
+                    <small>Прячет огурчики для Гриши.</small>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="user-card">
+                <div class="rank-badge">#3</div>
+                <img src="https://i.imgur.com/oK6lLWL.jpeg" class="user-img" alt="Anima">
+                <div class="user-details">
+                    <div class="user-nick">Anima</div>
+                    <small>Единственный адекватный человек (шутка).</small>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class="user-card">
+                <div class="rank-badge">#4</div>
+                <img src="https://i.imgur.com/35UndrG.jpeg" class="user-img" alt="Grisha">
+                <div class="user-details">
+                    <div class="user-nick">Гриша Пупкин</div>
+                    <small>Повелитель поездов и женских сердец.</small>
+                </div>
+            </div>
+            <!-- 5 -->
+            <div class="user-card">
+                <div class="rank-badge">#5</div>
+                <img src="https://i.imgur.com/nGEUO6y.jpeg" class="user-img" alt="Soul">
+                <div class="user-details">
+                    <div class="user-nick">⑉SouL⑉</div>
+                    <small>Официальный "лысый шлюхан" чата.</small>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div class="user-card">
+                <div class="rank-badge">#6</div>
+                <img src="https://i.imgur.com/4jbDhN0.jpeg" class="user-img" alt="Bes">
+                <div class="user-details">
+                    <div class="user-nick">🦍 (Бес)</div>
+                    <small>Любитель котлованов и ферм.</small>
+                </div>
+            </div>
+            <!-- 7 -->
+            <div class="user-card">
+                <div class="rank-badge">#7</div>
+                <img src="https://i.imgur.com/gPh8z2M.jpeg" class="user-img" alt="Angel">
+                <div class="user-details">
+                    <div class="user-nick">Fallen Angel</div>
+                    <small>Злой, но добрый. Или наоборот.</small>
+                </div>
+            </div>
+            <!-- 8 -->
+            <div class="user-card">
+                <div class="rank-badge">#8</div>
+                <img src="https://i.imgur.com/kaoolNm.jpeg" class="user-img" alt="Pacha">
+                <div class="user-details">
+                    <div class="user-nick">Пача</div>
+                    <small>Финансист. Кредитует под 800%.</small>
+                </div>
+            </div>
+            <!-- 9 -->
+            <div class="user-card">
+                <div class="rank-badge">#9</div>
+                <img src="https://i.imgur.com/UWxO36O.jpeg" class="user-img" alt="Rina">
+                <div class="user-details">
+                    <div class="user-nick">𝓡𝓲𝓷𝓪</div>
+                    <small>Девушка-загадка. Дева по гороскопу.</small>
+                </div>
+            </div>
+            <!-- 10 -->
+            <div class="user-card">
+                <div class="rank-badge">#10</div>
+                <img src="https://i.imgur.com/uqqb9mr.jpeg" class="user-img" alt="Keksik">
+                <div class="user-details">
+                    <div class="user-nick">Кексик'</div>
+                    <small>Просто Кексик. И этим всё сказано.</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEWS -->
+        <h2 class="section-header">ГОРЯЧИЕ НОВОСТИ</h2>
+        <div class="news-feed">
+            <div class="news-item">
+                <div class="news-date">СЕНСАЦИЯ</div>
+                <h3 class="news-title">Трагедия в Фермерском Хозяйстве</h3>
+                <p><strong>Пача</strong> объявил о банкротстве! "Я отдал последние портки ради вас!" — заявил агро-магнат. Тем временем <strong>Бес</strong> продолжает искать идеальное место для падения, выбирая между котлованом и объятиями.</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">ОТНОШЕНИЯ</div>
+                <h3 class="news-title">Семейная Драма: Мастер vs Соул</h3>
+                <p>В прямом эфире разворачивается драма. <strong>Your Master</strong> грозится "съесть" своего мужа, а <strong>SouL</strong> планирует уйти в музыку и стать содержанкой. "Я буду беременной, а ты работай!" — ультиматум дня.</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">ЗДОРОВЬЕ</div>
+                <h3 class="news-title">Эпидемия в чате</h3>
+                <p><strong>Пурпурный Принц</strong> жалуется на боль в лопатках (крылья режутся?), а <strong>Your Master</strong> сидит на антибиотиках. Чат объявляет сбор средств на подорожник и синюю изоленту для всех пострадавших.</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">СПОРТ</div>
+                <h3 class="news-title">Sova против Системы</h3>
+                <p>Несмотря на завал на работе, <strong>Sova</strong> успевает посылать всех в эротическое пешее путешествие и пить чай. Продуктивность уровня "Бог".</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HOROSCOPE -->
+    <div class="astro-box">
+        <h2>🔮 ГОРОСКОП БЕЗ ЦЕНЗУРЫ</h2>
+        <p>Звезды сегодня встали... как смогли.</p>
+        <div class="astro-grid">
+            <div class="astro-sign">
+                <h4>КОЗЕРОГ</h4>
+                <p>Фокус на старых долгах. Заверши то, что тянется, иначе Пача придет за процентами.</p>
+            </div>
+            <div class="astro-sign">
+                <h4>ЛЕВ</h4>
+                <p>Сегодня важно признать свои чувства. Даже если твое чувство — это желание убивать.</p>
+            </div>
+            <div class="astro-sign">
+                <h4>РЫБЫ</h4>
+                <p>День для тишины. Молчи и загадочно улыбайся, пусть все думают, что ты что-то знаешь.</p>
+            </div>
+            <div class="astro-sign">
+                <h4>ТЕЛЕЦ</h4>
+                <p>Займись внутренним комфортом. Картошечка с огурчиком — лучший психолог.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME -->
+    <div class="game-zone">
+        <h2>🎲 РУЛЕТКА: ТВОЯ СУДЬБА В ЧАТЕ</h2>
+        <p>Нажми кнопку, чтобы узнать, что тебя ждет сегодня вечером!</p>
+        
+        <div class="result-box" id="gameResult">???</div>
+        <button class="game-btn" onclick="playGame()">КРУТИТЬ БАРАБАН</button>
+    </div>
+
+    <footer style="text-align:center; padding: 20px; background: #111; color: #555;">
+        NEXT MAGAZINE © 2025 <br> Сделано из слез админов и смеха участников.
+    </footer>
+
+    <script>
+        function playGame() {
+            const options = [
+                "Тебя забанят на 5 минут (любя)",
+                "Тебе придется скинуть нюдс (шутка... или нет?)",
+                "Пача подарит тебе 1 Бкоин",
+                "Ты уйдешь спать в 5 утра",
+                "Соул посвятит тебе трек",
+                "Гриша Пупкин приедет к тебе на поезде",
+                "Тебя назовут 'Лысым Шлюханом'",
+                "Твой ужин сгорит, пока ты пишешь коммент",
+                "Ты выиграешь спор с Совой"
+            ];
+            
+            const resultDiv = document.getElementById('gameResult');
+            let count = 0;
+            const interval = setInterval(() => {
+                resultDiv.innerText = options[Math.floor(Math.random() * options.length)];
+                count++;
+                if (count > 10) {
+                    clearInterval(interval);
+                    resultDiv.style.color = "#fff";
+                }
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>
